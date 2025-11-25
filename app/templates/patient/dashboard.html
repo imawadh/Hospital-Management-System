@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-2xl mb-12">
+    <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-white opacity-10 rounded-full blur-3xl animate-blob"></div>
+    <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-purple-500 opacity-20 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
+    
+    <div class="relative z-10 px-8 py-16 md:py-20 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
+            Find Your <span class="text-blue-200">Specialist</span>
+        </h1>
+        <p class="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto mb-10 leading-relaxed">
+            Connect with top-tier medical professionals. Choose a department below to start your journey to better health.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#departments" class="bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:shadow-xl hover:bg-blue-50 transition-all transform hover:-translate-y-1">
+                Browse Departments
+            </a>
+            <a href="{{ url_for('patient.history') }}" class="bg-blue-700 bg-opacity-50 text-white border border-blue-400 px-8 py-3 rounded-full font-bold hover:bg-opacity-70 transition-all backdrop-blur-sm">
+                View History
+            </a>
+        </div>
+    </div>
+</div>
+
+<div id="departments" class="mb-8">
+    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+        <span class="w-8 h-1 bg-blue-600 rounded-full"></span>
+        Available Departments
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for dept in departments %}
+        <a href="{{ url_for('patient.view_department', department_id=dept.id) }}" class="block group h-full">
+            <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-2xl hover:border-blue-200 transition-all duration-500 h-full flex flex-col items-start transform group-hover:-translate-y-2 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-150 duration-700"></div>
+                
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-6 text-white shadow-lg group-hover:shadow-blue-200 transition-all duration-300 relative z-10 group-hover:rotate-6">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                </div>
+                
+                <h3 class="text-2xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors relative z-10">{{ dept.name }}</h3>
+                <p class="text-slate-500 text-sm leading-relaxed mb-6 relative z-10">{{ dept.description }}</p>
+                
+                <div class="mt-auto flex items-center text-blue-600 font-bold text-sm group-hover:translate-x-2 transition-transform duration-300">
+                    Find Doctors <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-8 flex justify-between items-end">
+    <div>
+        <h1 class="text-3xl font-bold text-slate-900 tracking-tight">My Appointments</h1>
+        <p class="text-slate-600 mt-2">Manage your schedule and patient visits.</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 gap-6">
+    {% for appt in appointments %}
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div class="flex items-start gap-4">
+            <div class="flex-shrink-0 h-12 w-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 font-bold text-lg">
+                {{ appt.patient.user.username[0] | upper }}
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-slate-900">{{ appt.patient.user.username }}</h3>
+                <p class="text-sm text-slate-500 flex items-center mt-1">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    {{ appt.date }} at {{ appt.time }}
+                </p>
+                <div class="mt-2">
+                    <span class="px-3 py-1 text-xs font-bold rounded-full uppercase tracking-wide
+                        {% if appt.status == 'Completed' %}bg-green-100 text-green-700
+                        {% elif appt.status == 'Cancelled' or appt.status == 'Rejected' %}bg-red-100 text-red-700
+                        {% elif appt.status == 'Pending' %}bg-yellow-100 text-yellow-700
+                        {% elif appt.status == 'Accepted' %}bg-green-100 text-green-700
+                        {% else %}bg-gray-100 text-gray-700{% endif %}">
+                        {{ appt.status }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-3 w-full md:w-auto">
+            {% if appt.status == 'Pending' %}
+                <a href="{{ url_for('doctor.review_appointment', appointment_id=appt.id) }}" class="flex-1 md:flex-none text-center bg-green-600 hover:bg-green-700 text-white px-6 py-2.5 rounded-lg font-medium shadow-sm transition-colors">
+                    Review
+                </a>
+            {% elif appt.status == 'Accepted' %}
+                <a href="{{ url_for('doctor.complete_appointment', appointment_id=appt.id) }}" class="flex-1 md:flex-none text-center bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-medium shadow-sm transition-colors">
+                    Attend Patient
+                </a>
+            {% elif appt.status == 'Rejected' %}
+                <span class="flex-1 md:flex-none text-center bg-red-100 text-red-700 px-6 py-2.5 rounded-lg font-medium">Rejected</span>
+            {% elif appt.status == 'Cancelled' %}
+                <span class="flex-1 md:flex-none text-center bg-red-100 text-red-700 px-6 py-2.5 rounded-lg font-medium">Cancelled</span>
+            {% endif %}
+            
+            {% if appt.status not in ['Cancelled', 'Rejected', 'Completed'] %}
+            <form method="post" action="{{ url_for('doctor.cancel_appointment', appointment_id=appt.id) }}" onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+                <button type="submit" class="flex-1 md:flex-none text-center bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-4 py-2.5 rounded-lg font-medium transition-colors">
+                    Cancel
+                </button>
+            </form>
+            {% endif %}
+
+            <a href="#" class="flex-1 md:flex-none text-center bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-6 py-2.5 rounded-lg font-medium transition-colors">
+                View Details
+            </a>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-12 bg-white rounded-2xl border border-slate-100 shadow-sm">
+        <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </div>
+        <h3 class="text-lg font-medium text-slate-900">No appointments found</h3>
+        <p class="text-slate-500 mt-1">You don't have any appointments scheduled.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
